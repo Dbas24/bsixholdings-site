@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSIX — Bassett Super Intelligence X</title>
+<meta name="description" content="BSIX Holdings LLC builds its own AI models and AI tools from the ground up. Prosperity for all.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2 L60 40 L98 50 L60 60 L50 98 L40 60 L2 50 L40 40Z' fill='%23c9d3e0'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%2338bdf8'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#05070d; --fg:#e8eef7; --muted:#8a97ab; --blue:#38bdf8; --line:rgba(140,170,210,.16); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:var(--bg); color:var(--fg); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  body { min-height:100vh; overflow-x:hidden; }
+  body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:radial-gradient(60vw 60vw at 78% 18%, rgba(56,189,248,.10), transparent 60%),
+               radial-gradient(50vw 50vw at 10% 90%, rgba(120,140,255,.06), transparent 60%); }
+  .wrap { position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:28px 24px 48px; }
+  header { display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.18em; font-size:15px; perspective:400px; }
+  .brand svg { width:30px; height:30px; filter:drop-shadow(0 0 10px rgba(56,189,248,.55)); animation:spin 9s linear infinite; transform-style:preserve-3d; }
+  @keyframes spin { to { transform:rotateY(360deg); } }
+  header a { color:var(--muted); text-decoration:none; font-size:14px; }
+  header a:hover { color:var(--fg); }
+
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:24px; min-height:78vh; padding:6vh 0; }
+  .eyebrow { color:var(--blue); font-size:13px; letter-spacing:.3em; text-transform:uppercase; margin-bottom:22px; }
+  h1 { font-size:clamp(40px,6.4vw,80px); line-height:1.02; font-weight:700; letter-spacing:-.02em; }
+  h1 span { background:linear-gradient(90deg,#e8eef7,#9fd8f7 55%,#38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { margin-top:26px; max-width:560px; color:var(--muted); font-size:clamp(17px,1.8vw,19px); line-height:1.65; }
+  .cta { display:inline-block; margin-top:36px; padding:14px 24px; border:1px solid rgba(56,189,248,.5); border-radius:999px; color:var(--fg); text-decoration:none; font-size:15px; background:rgba(56,189,248,.08); transition:.2s; }
+  .cta:hover { background:rgba(56,189,248,.18); box-shadow:0 0 30px rgba(56,189,248,.25); }
+  .orb { position:relative; width:100%; aspect-ratio:1; max-width:520px; justify-self:center; }
+  .orb canvas { width:100%; height:100%; display:block; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; perspective:1000px; }
+  .card { position:relative; border:1px solid var(--line); border-radius:18px; padding:28px; background:linear-gradient(160deg,rgba(16,24,40,.85),rgba(8,12,22,.85));
+          transform-style:preserve-3d; transition:transform .25s ease, border-color .25s; overflow:hidden; will-change:transform; }
+  .card:hover { border-color:rgba(56,189,248,.35); }
+  .card::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .25s;
+                 background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%), rgba(56,189,248,.16), transparent 60%); }
+  .card:hover::after { opacity:1; }
+  .card > * { transform:translateZ(28px); }
+  .icon { width:44px; height:44px; margin-bottom:18px; }
+  .card .k { color:var(--blue); font-size:12px; letter-spacing:.25em; text-transform:uppercase; margin-bottom:10px; }
+  .card h3 { font-size:19px; margin-bottom:10px; }
+  .card p { color:var(--muted); line-height:1.6; font-size:15px; }
+
+  .mission { margin:80px 0 0; padding:44px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); text-align:center; }
+  .mission .m { font-size:clamp(28px,4vw,44px); font-weight:600; letter-spacing:-.01em; }
+  .mission p { color:var(--muted); margin-top:12px; }
+  footer { margin-top:44px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; color:var(--muted); font-size:13px; }
+  footer a { color:var(--fg); text-decoration:none; }
+
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity:1; transform:none; }
+
+  @media (max-width:820px){
+    .hero { grid-template-columns:1fr; min-height:auto; padding:8vh 0 4vh; }
+    .orb { max-width:340px; order:-1; margin-bottom:-10px; }
+  }
+  @media (prefers-reduced-motion: reduce){ .brand svg { animation:none; } .reveal { opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f5fb"/><stop offset=".5" stop-color="#8f9bad"/><stop offset="1" stop-color="#dfe6ef"/></linearGradient></defs>
+        <path d="M50 2 L60 40 L98 50 L60 60 L50 98 L40 60 L2 50 L40 40Z" fill="url(#metal)"/>
+        <path d="M50 30 L54 46 L70 50 L54 54 L50 70 L46 54 L30 50 L46 46Z" fill="#38bdf8"/>
+      </svg>
+      BSIX
+    </div>
+    <a href="mailto:hello@bsixholdings.com">Contact</a>
+  </header>
+
+  <section class="hero">
+    <div class="reveal">
+      <div class="eyebrow">Bassett Super Intelligence X</div>
+      <h1>Building AI<br><span>from the ground up.</span></h1>
+      <p class="lead">BSIX trains its own AI models from scratch and builds them into tools that help people think, learn and make better decisions. Our long-term mission is superintelligence that works for everyone.</p>
+      <a class="cta" href="mailto:hello@bsixholdings.com">Get in touch →</a>
+    </div>
+    <div class="orb reveal"><canvas id="orb" aria-label="Rotating 3D BSIX star made of points"></canvas></div>
+  </section>
+
+  <section class="grid">
+    <div class="card reveal">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#38bdf8" stroke-width="1.6"><circle cx="24" cy="24" r="4"/><circle cx="10" cy="12" r="3"/><circle cx="38" cy="12" r="3"/><circle cx="10" cy="36" r="3"/><circle cx="38" cy="36" r="3"/><path d="M13 13l8 9M35 13l-8 9M13 35l8-9M35 35l-8-9" opacity=".7"/></svg>
+      <div class="k">01 · Models</div><h3>Our own language models</h3><p>A family of models pretrained entirely from scratch on openly licensed data, not fine-tunes of someone else's weights.</p></div>
+    <div class="card reveal">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#38bdf8" stroke-width="1.6"><rect x="8" y="10" width="32" height="22" rx="6"/><path d="M18 32l-4 7 9-7"/><circle cx="18" cy="21" r="1.8" fill="#38bdf8"/><circle cx="24" cy="21" r="1.8" fill="#38bdf8"/><circle cx="30" cy="21" r="1.8" fill="#38bdf8"/></svg>
+      <div class="k">02 · Assistant</div><h3>A private AI assistant</h3><p>A personal AI system built on our models, designed to research, plan and work alongside one person.</p></div>
+    <div class="card reveal">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#38bdf8" stroke-width="1.6"><path d="M6 38h36"/><path d="M8 32l9-10 7 6 9-12 7 5"/><path d="M14 14v8M14 16h0M28 10v10M36 18v8" opacity=".55"/></svg>
+      <div class="k">03 · Markets</div><h3>AI for trading research</h3><p>Tools that study futures markets, test ideas against history and help traders build discipline. Research only, not financial advice.</p></div>
+  </section>
+
+  <section class="mission reveal">
+    <div class="m">Prosperity for all.</div>
+    <p>We're early, independent and building in the open over time. More soon.</p>
+  </section>
+
+  <footer>
+    <div>© <span id="y">2026</span> BSIX Holdings LLC · Pennsylvania, USA</div>
+    <div><a href="mailto:hello@bsixholdings.com">hello@bsixholdings.com</a></div>
+  </footer>
+</div>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i) => { el.style.transitionDelay = (i%4)*90 + 'ms'; io.observe(el); });
+
+/* 3D tilt cards */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect(), px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+    card.style.transform = `rotateX(${(0.5-py)*10}deg) rotateY(${(px-0.5)*12}deg)`;
+    card.style.setProperty('--gx', px*100 + '%'); card.style.setProperty('--gy', py*100 + '%');
+  });
+  card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+});
+
+/* 3D point-cloud BSIX star */
+(function(){
+  const c = document.getElementById('orb'), x = c.getContext('2d');
+  let W, H; const dpr = Math.min(devicePixelRatio || 1, 2);
+  function size(){ const r = c.getBoundingClientRect(); W = c.width = r.width*dpr; H = c.height = r.height*dpr; }
+  addEventListener('resize', size); size();
+
+  // Four-point star polygon: tips at r=1 on the axes, waist at r=0.24 on the diagonals
+  function starPoly(R, waist){
+    const v = [];
+    for (let i=0;i<8;i++){ const a = i*Math.PI/4 - Math.PI/2, r = (i%2===0) ? R : R*waist; v.push([Math.cos(a)*r, Math.sin(a)*r]); }
+    return v;
+  }
+  function inPoly(px,py,v){ let ins=false; for(let i=0,j=v.length-1;i<v.length;j=i++){ const [xi,yi]=v[i],[xj,yj]=v[j]; if(((yi>py)!==(yj>py)) && (px < (xj-xi)*(py-yi)/(yj-yi)+xi)) ins=!ins; } return ins; }
+  const outer = starPoly(1, 0.24), inner = starPoly(0.42, 0.26);
+  const thick = (X,Y) => 0.13*Math.max(0, 1 - Math.hypot(X,Y)*0.95); // bevel: thick center, sharp tips
+
+  const pts = [];
+  // 1) Faces: front and back surfaces of the metal star (brushed: aligned in fine radial streaks)
+  let n = 0;
+  while (n < 1500){
+    const X = Math.random()*2-1, Y = Math.random()*2-1;
+    if (!inPoly(X,Y,outer) || inPoly(X,Y,inner)) continue;
+    const t = thick(X,Y), side = Math.random() < .5 ? 1 : -1;
+    pts.push({x:X, y:Y, z:t*side, kind:'metal', nz:side}); n++;
+  }
+  // 2) Edges: dense outline along every edge, across the thickness (gives the crisp silhouette)
+  for (let i=0;i<8;i++){
+    const [ax,ay] = outer[i], [bx,by] = outer[(i+1)%8];
+    for (let s=0;s<140;s++){
+      const u = Math.random(), X = ax+(bx-ax)*u, Y = ay+(by-ay)*u, t = thick(X,Y);
+      pts.push({x:X, y:Y, z:(Math.random()*2-1)*t, kind:'edge'});
+    }
+  }
+  // 3) Inner glowing spark (blue), slightly raised in front
+  n = 0;
+  while (n < 520){
+    const X = (Math.random()*2-1)*0.42, Y = (Math.random()*2-1)*0.42;
+    if (!inPoly(X,Y,inner)) continue;
+    const r = Math.hypot(X,Y);
+    pts.push({x:X, y:Y, z:(Math.random()*2-1)*0.05 + 0.02, kind:'spark', r}); n++;
+  }
+  // 4) Two thin orbit rings
+  const rings = [{tilt:1.15, spin:0.0, R:1.32}, {tilt:-1.0, spin:1.2, R:1.45}];
+  rings.forEach((rg,ri) => { for (let i=0;i<220;i++){ const a = i/220*Math.PI*2; pts.push({ring:ri, a, R:rg.R, kind:'ring'}); } });
+
+  let ry = 0.5, rx = -0.18, tx = 0, ty = 0, sx_ = 0, sy_ = 0, t0 = performance.now();
+  c.parentElement.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    tx = ((e.clientX - r.left)/r.width - .5)*1.0; ty = ((e.clientY - r.top)/r.height - .5)*0.7;
+  });
+  c.parentElement.addEventListener('pointerleave', () => { tx = ty = 0; });
+
+  // Light direction (from upper-left, toward viewer)
+  const L = (() => { const v=[-0.5,-0.6,0.62], m=Math.hypot(...v); return v.map(a=>a/m); })();
+
+  function frame(now){
+    const time = (now - t0)/1000;
+    if (!reduce) ry += 0.0045;
+    sx_ += (tx - sx_)*0.06; sy_ += (ty - sy_)*0.06;   // smooth follow
+    const ay = ry + sx_, ax = rx + sy_ + Math.sin(time*0.5)*0.06;
+    const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+    const S = Math.min(W,H)*0.34, X0 = W/2, Y0 = H/2, cam = 3.4;
+
+    x.clearRect(0,0,W,H);
+    // back glow
+    const g = x.createRadialGradient(X0,Y0,0,X0,Y0,S*0.9);
+    g.addColorStop(0,'rgba(56,189,248,.28)'); g.addColorStop(.45,'rgba(56,189,248,.08)'); g.addColorStop(1,'rgba(56,189,248,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(X0,Y0,S*0.9,0,Math.PI*2); x.fill();
+
+    const out = [];
+    for (const p of pts){
+      let px, py, pz;
+      if (p.kind === 'ring'){
+        const rg = rings[p.ring], a = p.a + time*(p.ring ? -0.12 : 0.09);
+        let X = Math.cos(a)*rg.R, Y = 0, Z = Math.sin(a)*rg.R;
+        const ct = Math.cos(rg.tilt), st = Math.sin(rg.tilt);   // tilt around X
+        let Y2 = Y*ct - Z*st, Z2 = Y*st + Z*ct;
+        const cs = Math.cos(rg.spin), ss = Math.sin(rg.spin);   // spin around Z
+        px = X*cs - Y2*ss; py = X*ss + Y2*cs; pz = Z2;
+      } else { px = p.x; py = p.y; pz = p.z; }
+      // rotate Y then X
+      let X = px*cy - pz*sy, Z = px*sy + pz*cy;
+      let Y = py*cx - Z*sx; Z = py*sx + Z*cx;
+      const k = cam/(cam - Z);
+      out.push({X0:X0 + X*S*k, Y0:Y0 + Y*S*k, z:Z, k, p, ay, ax});
+    }
+    out.sort((a,b) => a.z - b.z);
+
+    x.globalCompositeOperation = 'lighter';
+    for (const q of out){
+      const p = q.p, depth = Math.max(0, Math.min(1, (q.z + 1.4)/2.8));
+      let r, gC, b, a, rad;
+      if (p.kind === 'metal'){
+        // face normal rotated the same way, simple Lambert + specular for a brushed-steel look
+        let nx = 0, nz = p.nz;
+        let NX = nx*cy - nz*sy, NZ = nx*sy + nz*cy;
+        let NY = -NZ*sx; NZ = NZ*cx;
+        const lam = Math.max(0, NX*L[0] + NY*L[1] + NZ*L[2]);
+        const spec = Math.pow(lam, 18);
+        const streak = 0.85 + 0.15*Math.sin((Math.atan2(p.y,p.x))*40);
+        const lum = (0.25 + 0.55*lam)*streak + spec*0.9;
+        r = 150 + 90*lum; gC = 165 + 85*lum; b = 185 + 70*lum; a = (0.10 + 0.30*lum)*(0.55 + 0.45*depth); rad = 1.05;
+      } else if (p.kind === 'edge'){
+        r = 225; gC = 235; b = 250; a = 0.22 + 0.45*depth; rad = 1.0;
+      } else if (p.kind === 'spark'){
+        const pulse = 0.75 + 0.25*Math.sin(time*2.2 - p.r*9);
+        r = 70; gC = 200; b = 255; a = (0.35 + 0.5*(1 - p.r/0.42))*pulse; rad = 1.25;
+      } else { // ring
+        const tw = 0.6 + 0.4*Math.sin(time*1.7 + p.a*12);
+        r = 120; gC = 190; b = 240; a = (0.06 + 0.22*depth)*tw; rad = 0.9;
+      }
+      x.fillStyle = `rgba(${r|0},${gC|0},${b|0},${a})`;
+      x.beginPath(); x.arc(q.X0, q.Y0, rad*q.k*dpr, 0, Math.PI*2); x.fill();
+    }
+    // bright core flare
+    const fl = 0.85 + 0.15*Math.sin(time*2.2);
+    const f = x.createRadialGradient(X0,Y0,0,X0,Y0,S*0.18);
+    f.addColorStop(0,`rgba(220,245,255,${0.55*fl})`); f.addColorStop(.35,`rgba(56,189,248,${0.30*fl})`); f.addColorStop(1,'rgba(56,189,248,0)');
+    x.fillStyle = f; x.beginPath(); x.arc(X0,Y0,S*0.18,0,Math.PI*2); x.fill();
+    x.globalCompositeOperation = 'source-over';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
