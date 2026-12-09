@@ -51,6 +51,15 @@
   .card h3 { font-size:19px; margin-bottom:10px; }
   .card p { color:var(--muted); line-height:1.6; font-size:15px; }
 
+  .built { margin:80px 0 0; }
+  .built h2 { font-size:clamp(24px,3vw,34px); font-weight:600; letter-spacing:-.01em; margin-bottom:10px; }
+  .built .sub { color:var(--muted); max-width:640px; line-height:1.6; margin-bottom:28px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+  .stat { border:1px solid var(--line); border-radius:16px; padding:22px; background:rgba(16,24,40,.6); }
+  .stat .n { font-size:clamp(26px,3vw,34px); font-weight:600; color:var(--fg); }
+  .stat .n span { color:var(--blue); }
+  .stat .l { color:var(--muted); font-size:14px; margin-top:6px; line-height:1.5; }
+  .built .note { color:var(--muted); font-size:13px; margin-top:16px; }
   .mission { margin:80px 0 0; padding:44px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); text-align:center; }
   .mission .m { font-size:clamp(28px,4vw,44px); font-weight:600; letter-spacing:-.01em; }
   .mission p { color:var(--muted); margin-top:12px; }
@@ -101,6 +110,19 @@
     <div class="card reveal">
       <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#38bdf8" stroke-width="1.6"><path d="M6 38h36"/><path d="M8 32l9-10 7 6 9-12 7 5"/><path d="M14 14v8M14 16h0M28 10v10M36 18v8" opacity=".55"/></svg>
       <div class="k">03 · Markets</div><h3>AI for trading research</h3><p>Tools that study futures markets, test ideas against history and help traders build discipline. Research only, not financial advice.</p></div>
+  </section>
+
+  <section class="built reveal" id="built">
+    <div class="eyebrow">What we've built so far</div>
+    <h2>A 4-billion-parameter model, trained from scratch.</h2>
+    <p class="sub">No borrowed weights. We designed the model family, assembled the training data and ran the pretraining ourselves, as a one-person company.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">4.16<span>B</span></div><div class="l">parameters in our largest model, alongside 0.3B and 1B siblings</div></div>
+      <div class="stat"><div class="n">2.7<span>B</span></div><div class="l">tokens of pretraining so far, with much more underway</div></div>
+      <div class="stat"><div class="n">230<span>K</span></div><div class="l">tokens per second on 8× NVIDIA H200, about 51% hardware utilization</div></div>
+      <div class="stat"><div class="n">0.949 <span>→</span> 0.818</div><div class="l">validation loss (bits per byte) falling as training continues</div></div>
+    </div>
+    <p class="note">Member of NVIDIA Inception. Training continues now on cloud H100s, with larger runs planned.</p>
   </section>
 
   <section class="mission reveal">
